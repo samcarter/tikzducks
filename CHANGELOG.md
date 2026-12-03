@@ -4,6 +4,8 @@
 
 ### New
 
+- new accessories: wheels (many thanks to Jasper Habicht)
+
 ### Changed
 
 ### Fixed
