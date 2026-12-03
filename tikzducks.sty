@@ -12,7 +12,7 @@
 % See https://www.latex-project.org/lppl.txt
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\ProvidesPackage{tikzducks}[2025/12/11 version v2.2 Draw rubber ducks in TikZ]
+\ProvidesPackage{tikzducks}[2025/12/11 version v2.3 Draw rubber ducks in TikZ]
 
 \RequirePackage{tikz}
 \usetikzlibrary{patterns.meta} % for the wizard hat
@@ -174,6 +174,7 @@
 \duck@ini{megaphone}
 \duck@ini[acces]{towel}
 \duck@ini[acces]{present}
+\duck@ini[acces]{wheels}
 
 \tikzset{
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -625,6 +626,9 @@
   presentribbon/.code       = \def\duck@presentribbon{#1},
   presentribbon             = \duck@present,
   present ribbon/.forward to = /duck/presentribbon,
+  wheels/.code              = \duck@wheelstrue
+                              \def\duck@wheels{#1},
+  wheels/.default           = green!50!black!50,
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1582,6 +1586,12 @@
 % overleaf duck %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \ifduck@overleaf
   \fill[white] \duckpathoverleaf;
+\fi
+%
+% wheels (Tigerente) %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ifduck@wheels
+  \fill[\duck@wheels] (0.55,0.25) circle[radius=0.35];
+  \fill[\duck@wheels] (1.65,0.25) circle[radius=0.35];
 \fi
 %
 % wing %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
