@@ -165,13 +165,17 @@
     compilable listing,
     run latexmk={-g- -pdf -cd},
     comment style={raster columns=1},
-  },
+  }
 }
 
 \@ifclassloaded{scrartcl}{% for package documentations
-  % avoid page breaks right in front of the tcolorbox
+  \RequirePackage{tcbpagefootnote}
   \tcbuselibrary{hooks}
-  \tcbset{before pre={\nopagebreak[4]}}
+  \tcbset{
+    % avoid page breaks right in front of the tcolorbox
+    before pre={\nopagebreak[4]},
+    page footnote
+  }
 }{% for presentations, either beamer or ltx-talk
   \tcbset{
     righthand width=.47\linewidth,
